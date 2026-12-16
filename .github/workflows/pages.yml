@@ -24,8 +24,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip site
         run: |
-          mkdir -p _site
-          unzip -q nexora-download-cn.zip -d _site
+          mkdir -p _extract _site
+          unzip -q nexora-download-cn.zip -d _extract
+          if [ -f _extract/index.html ]; then
+            cp -a _extract/. _site/
+          elif [ -f _extract/nexora-download-cn/index.html ]; then
+            cp -a _extract/nexora-download-cn/. _site/
+          else
+            echo "index.html not found"; find _extract -maxdepth 3 -type f; exit 1
+          fi
           ls -la _site
           test -f _site/index.html
       - uses: actions/configure-pages@v5
