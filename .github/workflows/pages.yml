@@ -35,8 +35,8 @@ jobs:
           fi
           ls -la _site
           test -f _site/index.html
-          sed -i s/4.18.2/4.18.4/g _site/index.html
-          grep -q nexora-china-app-v4.18.4.apk _site/index.html
+          sed -i s/4.18.2/4.18.5/g _site/index.html
+          grep -q nexora-china-app-v4.18.5.apk _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
